@@ -3,26 +3,65 @@
 import { type FormEvent, useState } from "react";
 import { CircleCheck } from "lucide-react";
 
+import { destinations } from "@/data/destinations";
+
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-const initialForm = {
-  name: "",
-  email: "",
-  phone: "",
-  travelDates: "",
-  travellers: "",
-  destination: "",
-  enquiryType: "",
-  message: "",
-  website: "",
-};
+function getDateTwoDaysFromToday(): string {
+  const date = new Date();
+  date.setDate(date.getDate() + 2);
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function createInitialForm() {
+  return {
+    name: "",
+    email: "",
+    phone: "",
+    travelDates: getDateTwoDaysFromToday(),
+    travellers: "2",
+    destination: "Victoria Falls",
+    enquiryType: "",
+    message: "",
+    website: "",
+  };
+}
+
+type EnquiryFormValues = ReturnType<typeof createInitialForm>;
+
+function createEnquiryMessage(form: EnquiryFormValues): string {
+  const enquiryTypes: Record<string, string> = {
+    experience: "Experience or tour",
+    "travel-service": "Travel service",
+    "custom-itinerary": "Custom itinerary",
+    destination: "Destination",
+    general: "General question",
+  };
+
+  return `Hello Zazu Adventures team,
+
+I would like to make an enquiry about ${form.destination}.
+
+Travel date: ${form.travelDates || "Not provided"}
+Number of travellers: ${form.travellers || "Not provided"}
+Enquiry type: ${enquiryTypes[form.enquiryType] ?? "Not provided"}
+Phone: ${form.phone || "Not provided"}
+Additional details: ${form.message || "None provided"}
+
+Thank you.`;
+}
 
 export default function EnquiryForm() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(createInitialForm);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  function updateField(field: keyof typeof initialForm, value: string) {
+  function updateField(field: keyof EnquiryFormValues, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
@@ -35,7 +74,10 @@ export default function EnquiryForm() {
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          message: createEnquiryMessage(form),
+        }),
       });
       const data: unknown = await response.json();
 
@@ -52,7 +94,7 @@ export default function EnquiryForm() {
       }
 
       setStatus("success");
-      setForm(initialForm);
+      setForm(createInitialForm());
     } catch (error) {
       setStatus("error");
       setErrorMessage(
@@ -111,17 +153,33 @@ export default function EnquiryForm() {
       )}
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="name" label="Name" value={form.name} required onChange={(value) => updateField("name", value)} />
-        <Field id="email" label="Email" type="email" value={form.email} required onChange={(value) => updateField("email", value)} />
-        <Field id="phone" label="Phone" type="tel" value={form.phone} onChange={(value) => updateField("phone", value)} />
-        <Field id="travelDates" label="Travel dates" placeholder="e.g. 12–18 October 2026" value={form.travelDates} onChange={(value) => updateField("travelDates", value)} />
-        <Field id="travellers" label="Number of travellers" type="number" min="1" value={form.travellers} onChange={(value) => updateField("travellers", value)} />
-        <Field id="destination" label="Destination" placeholder="Where would you like to go?" value={form.destination} onChange={(value) => updateField("destination", value)} />
+        <Field id="name" label="Name" placeholder="Jane Doe" value={form.name} required onChange={(value) => updateField("name", value)} />
+        <Field id="email" label="Email" type="email" placeholder="jane@example.com" value={form.email} required onChange={(value) => updateField("email", value)} />
+        <Field id="phone" label="Phone" type="tel" placeholder="+263 77 123 4567" value={form.phone} onChange={(value) => updateField("phone", value)} />
+        <Field id="travelDates" label="Travel date" type="date" value={form.travelDates} onChange={(value) => updateField("travelDates", value)} />
+        <Field id="travellers" label="Number of travellers" type="number" min="1" placeholder="2" value={form.travellers} onChange={(value) => updateField("travellers", value)} />
+        <div className="min-w-0">
+          <label htmlFor="destination" className="text-sm font-medium">
+            Destination
+          </label>
+          <select
+            id="destination"
+            value={form.destination}
+            onChange={(event) => updateField("destination", event.target.value)}
+            className="mt-2 w-full min-w-0 max-w-full border border-border bg-surface px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {destinations.map((destination) => (
+              <option key={destination.id} value={destination.name}>
+                {destination.name}, {destination.country}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div>
         <label htmlFor="enquiryType" className="text-sm font-medium">
-          What are you enquiring about?
+          Enquiry type
         </label>
         <select
           id="enquiryType"
@@ -129,26 +187,29 @@ export default function EnquiryForm() {
           onChange={(event) => updateField("enquiryType", event.target.value)}
           className="mt-2 w-full border border-border bg-surface px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <option value="">Select an option</option>
-          <option value="experience">Experience / Tour</option>
-          <option value="travel-service">Travel Service</option>
-          <option value="custom-itinerary">Custom Itinerary</option>
+          <option value="">Select enquiry type</option>
+          <option value="experience">Experience or tour</option>
+          <option value="travel-service">Travel service</option>
+          <option value="custom-itinerary">Custom itinerary</option>
           <option value="destination">Destination</option>
-          <option value="general">General Enquiry</option>
+          <option value="general">General question</option>
         </select>
       </div>
 
       <div>
         <label htmlFor="message" className="text-sm font-medium">
-          Tell us more <span className="text-red-800">*</span>
+          Additional details
         </label>
+        <p id="message-help" className="mt-2 text-xs leading-5 text-muted-foreground">
+          Your date, traveller count, destination and enquiry type are added
+          automatically when you send the enquiry.
+        </p>
         <textarea
           id="message"
           value={form.message}
-          required
-          minLength={10}
-          rows={7}
-          placeholder="Tell us about your trip, dates, interests or anything else that would help us understand what you're looking for."
+          rows={5}
+          aria-describedby="message-help"
+          placeholder="Tell us about your interests or any special requirements."
           onChange={(event) => updateField("message", event.target.value)}
           className="mt-2 w-full resize-y border border-border bg-surface px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
@@ -204,8 +265,10 @@ function Field({
   required = false,
   min,
 }: FieldProps) {
+  const isDateField = type === "date";
+
   return (
-    <div>
+    <div className={isDateField ? "min-w-0 overflow-hidden" : "min-w-0"}>
       <label htmlFor={id} className="text-sm font-medium">
         {label} {required && <span className="text-red-800">*</span>}
       </label>
@@ -217,8 +280,9 @@ function Field({
         placeholder={placeholder}
         required={required}
         min={min}
+        data-date-input={isDateField || undefined}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full border border-border bg-surface px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="mt-2 w-full min-w-0 max-w-full border border-border bg-surface px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       />
     </div>
   );
