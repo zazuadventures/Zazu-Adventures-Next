@@ -78,3 +78,26 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Native date controls have an intrinsic minimum width in some mobile browsers.
+   Keep their editable segments and calendar button inside the form column. */
+input[data-date-input] {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+input[data-date-input]::-webkit-datetime-edit {
+  min-width: 0;
+  padding: 0;
+}
+
+input[data-date-input]::-webkit-datetime-edit-fields-wrapper {
+  min-width: 0;
+  padding: 0;
+}
+
+input[data-date-input]::-webkit-calendar-picker-indicator {
+  flex: 0 0 auto;
+  margin: 0 0 0 0.25rem;
+}

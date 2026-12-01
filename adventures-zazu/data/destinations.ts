@@ -2,6 +2,39 @@ import type { Destination } from "@/types/destination";
 
 export const destinations: Destination[] = [
   {
+    id: "tanzania",
+    slug: "tanzania",
+    name: "Tanzania Safari",
+    country: "Tanzania",
+    description:
+      "A Tanzania safari escape is being prepared. Contact us for route, dates and safari details.",
+    image: "/images/experiences/experience-image-placeholder.svg",
+    experienceSlug: "tanzania-safari",
+  },
+
+  {
+    id: "zambia-angola",
+    slug: "zambia-angola",
+    name: "Zambia & Angola",
+    country: "Zambia & Angola",
+    description:
+      "A Zambia and Angola escape is in development. Itinerary and travel details are coming soon.",
+    image: "/images/destinations/destinations-luanda.jpg",
+    experienceSlug: "zambia-angola-escape",
+  },
+
+  {
+    id: "cape-town",
+    slug: "cape-town",
+    name: "Cape Town",
+    country: "South Africa",
+    description:
+      "A Cape Town escape is in development. Itinerary and travel details are coming soon.",
+    image: "/images/destinations/destinations-cape-town.webp",
+    experienceSlug: "cape-town-escape",
+  },
+
+  {
     id: "victoria-falls",
     slug: "victoria-falls",
     name: "Victoria Falls",

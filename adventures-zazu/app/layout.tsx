@@ -65,6 +65,11 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-1Z2G6C3DVT"
           strategy="afterInteractive"
         />
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TKRBPZ85"
+          strategy="afterInteractive"
+        />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
