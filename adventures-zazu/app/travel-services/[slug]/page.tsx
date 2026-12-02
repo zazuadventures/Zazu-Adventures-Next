@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import { getExperienceBySlug } from "@/lib/experiences";
 import { getAllServices, getServiceBySlug } from "@/lib/services";
+import { getPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllServices().map((service) => ({
@@ -34,11 +35,12 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return getPageMetadata({
     title: service.title,
     description: service.shortDescription,
-    alternates: { canonical: `/travel-services/${service.slug}` },
-  };
+    canonical: `/travel-services/${service.slug}`,
+    image: service.image ?? "/images/travel-services/travel-services-hero.webp",
+  });
 }
 
 export default async function TravelServicePage({

@@ -17,7 +17,7 @@ export default function Hero() {
             <p className="mt-6 max-w-2xl text-md leading-8 text-white/90 sm:mx-auto sm:text-md">
               Discover the beauty of Africa with Zazu Adventures. From the
               majestic Victoria Falls and unforgettable Zimbabwe safaris to
-              wildlife encountersand  cultural experiences.
+              wildlife encounters and cultural experiences.
             </p>
 
             <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-center">

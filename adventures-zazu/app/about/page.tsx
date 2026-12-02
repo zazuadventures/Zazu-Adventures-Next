@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BookOpen,
@@ -13,13 +12,15 @@ import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import { googleTestimonials } from "@/data/testimonials";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "About Zazu Adventures",
   description:
     "Meet Zazu Adventures, a Victoria Falls-based travel company creating memorable journeys across Zimbabwe and Southern Africa.",
-  alternates: { canonical: "/about" },
-};
+  canonical: "/about",
+  image: "/images/about/contact-hero.webp",
+});
 
 const reasons = [
   {
@@ -73,7 +74,7 @@ export default function AboutPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-accent">
+            <p className="text-sm font-semibold text-accent-foreground">
               Who we are
             </p>
 
@@ -140,7 +141,7 @@ export default function AboutPage() {
       <section className="bg-primary py-16 sm:py-20">
         <Container>
           <div className="max-w-3xl">
-            <p className="text-sm text-accent font-semibold opacity-80">
+            <p className="text-sm font-semibold text-accent">
               Start your adventure
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-background tracking-tight sm:text-3xl">

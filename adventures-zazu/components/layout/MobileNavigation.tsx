@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import Container from "@/components/ui/Container";
 import { navigationItems } from "@/lib/navigation";
@@ -38,6 +38,19 @@ function MobileNavigationMenu({
   hasScrolled,
 }: MobileNavigationMenuProps) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      closeRef.current?.focus();
+    } else if (wasOpen.current) {
+      triggerRef.current?.focus();
+    }
+
+    wasOpen.current = open;
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -70,7 +83,7 @@ function MobileNavigationMenu({
       return;
     }
 
-    const closeOnEscape = (event: KeyboardEvent) => {
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
       }
@@ -83,9 +96,36 @@ function MobileNavigationMenu({
 
   const closeMenu = () => setOpen(false);
 
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const focusableElements =
+      event.currentTarget.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!firstElement || !lastElement) {
+      event.preventDefault();
+      return;
+    }
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
+
   return (
     <div className="lg:hidden">
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-navigation"
@@ -121,6 +161,8 @@ function MobileNavigationMenu({
         aria-modal="true"
         aria-label="Mobile navigation"
         aria-hidden={!open}
+        inert={!open}
+        onKeyDown={handleDialogKeyDown}
         className={[
           "fixed inset-0 z-[60] flex min-h-dvh flex-col bg-[#fcfbf8] text-primary transition-opacity duration-200 ease-out",
           open
@@ -153,9 +195,10 @@ function MobileNavigationMenu({
               </Link>
 
               <button
+                ref={closeRef}
                 type="button"
                 onClick={closeMenu}
-                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span>Close</span>
                 <svg
@@ -207,8 +250,8 @@ function MobileNavigationMenu({
                       className={[
                         "text-2xl font-semibold tracking-tight transition-colors duration-300 sm:text-4xl",
                         active
-                          ? "text-accent"
-                          : "text-primary group-hover:text-accent",
+                          ? "text-accent-foreground"
+                          : "text-primary group-hover:text-accent-foreground",
                       ].join(" ")}
                     >
                       {item.label}

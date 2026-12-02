@@ -2,6 +2,39 @@ import type { Metadata } from "next";
 
 import type { Experience } from "@/types";
 
+type PageMetadataInput = {
+  title: string;
+  description: string;
+  canonical: string;
+  image?: string;
+};
+
+export function getPageMetadata({
+  title,
+  description,
+  canonical,
+  image,
+}: PageMetadataInput): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: canonical,
+      ...(image ? { images: [{ url: image, alt: title }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(image ? { images: [image] } : {}),
+    },
+  };
+}
+
 export function getExperienceMetadata(
   experience: Experience,
   categoryPath: string,

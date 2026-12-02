@@ -32,8 +32,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       title: post.title,
       description: post.excerpt,
+      url: `/blog/${post.slug}`,
+      ...(post.image ? { images: [{ url: post.image, alt: post.title }] } : {}),
       publishedTime: post.publishedAt,
       authors: [post.author],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      ...(post.image ? { images: [post.image] } : {}),
     },
   };
 }
@@ -141,7 +149,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 className="size-14 rounded-full border border-border bg-surface object-contain p-1"
               />
               <div>
-                <p className="text-sm font-semibold text-accent">
+                <p className="text-sm font-semibold text-accent-foreground">
                   Author
                 </p>
                 <p className="mt-1 text-base font-semibold">{post.author}</p>

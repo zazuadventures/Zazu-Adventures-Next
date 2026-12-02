@@ -40,7 +40,7 @@ export default function PageHero({
       <div
         className={`absolute inset-0 ${
           isCentered
-            ? "bg-black/55"
+            ? "bg-black/70"
             : "bg-gradient-to-r from-black/80 via-black/55 to-black/25"
         }`}
       />

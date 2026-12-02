@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-
 import Container from "@/components/ui/Container";
 import ExperienceCategoryNav from "@/components/experiences/ExperienceCategoryNav";
 import PaginatedExperienceGrid from "@/components/experiences/PaginatedExperienceGrid";
 import PageHero from "@/components/ui/PageHero";
 import { getExperiencesByCategory } from "@/lib/experiences";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Multi-Day Trips",
   description: "Discover immersive multi-day journeys across Southern Africa.",
-  alternates: { canonical: "/experiences/multi-day-trips" },
-};
+  canonical: "/experiences/multi-day-trips",
+  image: "/images/experiences/experience-multi-day-trips-hero.webp",
+});
 
 type MultiDayTripsPageProps = {
   searchParams: Promise<{ page?: string }>;

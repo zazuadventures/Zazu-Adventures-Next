@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-
 import BlogCard from "@/components/blog/BlogCard";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import { getAllBlogPosts } from "@/lib/blog";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Travel Journal",
   description:
     "Travel inspiration, destination ideas and planning information from Zazu Adventures.",
-  alternates: { canonical: "/blog" },
-};
+  canonical: "/blog",
+  image: "/images/blog/blog-hero.webp",
+});
 
 export default function BlogPage() {
   const posts = getAllBlogPosts();

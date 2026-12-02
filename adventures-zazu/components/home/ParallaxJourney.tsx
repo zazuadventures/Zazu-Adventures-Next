@@ -12,6 +12,10 @@ export default function ParallaxJourney() {
   const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     let frameId = 0;
 
     const updateParallax = () => {
@@ -58,7 +62,7 @@ export default function ParallaxJourney() {
           priority={false}
         />
       </div>
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/70" />
 
       <Container>
         <div className="relative z-10 flex min-h-140 items-center py-24 sm:min-h-155">

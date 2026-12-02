@@ -31,7 +31,7 @@ export default function ExperienceCategories() {
     <section className="py-20 bg-surface sm:py-28">
       <Container>
         <div className="max-w-2xl">
-          <p className="text-lg font-semibold text-accent">
+          <p className="text-lg font-semibold text-accent-foreground">
             Explore Experiences
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-3xl">
@@ -50,7 +50,7 @@ export default function ExperienceCategories() {
               <div className="relative aspect-5/5 overflow-hidden">
                 <Image
                   src={category.image}
-                  alt={category.title}
+                  alt=""
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(min-width: 768px) 33vw, 100vw"
