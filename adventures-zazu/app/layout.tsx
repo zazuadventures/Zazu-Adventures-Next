@@ -59,7 +59,7 @@ export default function RootLayout({
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6841829695580768"
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-1Z2G6C3DVT"
@@ -79,7 +79,7 @@ gtag('config', 'G-1Z2G6C3DVT');`}
         <Script
           id="elfsight-platform"
           src="https://elfsightcdn.com/platform.js"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <div
           className="elfsight-app-ee8c887a-1599-4921-a466-087cb9ca8299"

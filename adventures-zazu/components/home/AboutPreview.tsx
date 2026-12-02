@@ -19,7 +19,7 @@ export default function AboutPreview() {
           </div>
 
           <div className="max-w-xl p-4 lg:pl-8">
-            <p className="text-md font-semibold text-accent">
+            <p className="text-md font-semibold text-accent-foreground">
               About Zazu
             </p>
 

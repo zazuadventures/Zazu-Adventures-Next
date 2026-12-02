@@ -12,7 +12,7 @@ export default function TravelServices() {
       <Container>
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div className="max-w-2xl">
-            <p className="text-md font-semibold text-accent">
+            <p className="text-md font-semibold text-accent-foreground">
               Travel Services
             </p>
 

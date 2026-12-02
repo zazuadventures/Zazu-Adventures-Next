@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-
 import Container from "@/components/ui/Container";
 import ExperienceCategoryNav from "@/components/experiences/ExperienceCategoryNav";
 import PageHero from "@/components/ui/PageHero";
 import PaginatedExperienceGrid from "@/components/experiences/PaginatedExperienceGrid";
 import { getExperiencesByCategory } from "@/lib/experiences";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Transfers",
   description: "Arrange comfortable, reliable transfers for your journey.",
-  alternates: { canonical: "/experiences/transfers" },
-};
+  canonical: "/experiences/transfers",
+  image: "/images/experiences/experience-transfers-hero.webp",
+});
 
 type TransfersPageProps = {
   searchParams: Promise<{ page?: string }>;

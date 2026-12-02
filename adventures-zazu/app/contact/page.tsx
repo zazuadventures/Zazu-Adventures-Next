@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 
 import EnquiryForm from "@/components/contact/EnquiryForm";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Contact",
   description: "Contact Zazu Adventures to start planning your journey.",
-  alternates: { canonical: "/contact" },
-};
+  canonical: "/contact",
+  image: "/images/experiences/tour-around-zimbabwe-5.png",
+});
 
 export default function ContactPage() {
   return (

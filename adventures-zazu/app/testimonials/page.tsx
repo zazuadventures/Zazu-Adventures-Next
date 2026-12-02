@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -9,13 +8,14 @@ import {
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import { googleTestimonials } from "@/data/testimonials";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Guest Testimonials",
   description:
     "Read what travellers are saying about their Zazu Adventures experiences.",
-  alternates: { canonical: "/testimonials" },
-};
+  canonical: "/testimonials",
+});
 
 const testimonialsPerPage = 6;
 

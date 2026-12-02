@@ -16,7 +16,7 @@ export default function ExperienceItinerary({
     <section className="bg-surface py-16 sm:py-24">
       <Container>
         <div className="max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-foreground">
             Your Journey
           </p>
 
@@ -32,7 +32,7 @@ export default function ExperienceItinerary({
               className="rounded-[1.25rem] bg-white p-6 text-left transition duration-300 sm:p-8"
             >
               <div className="mx-auto w-full max-w-2xl border-b border-[#203A4A]/10 pb-6">
-                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-foreground">
                   Day {String(day.day).padStart(2, "0")}
                 </p>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#223441] sm:text-2xl">

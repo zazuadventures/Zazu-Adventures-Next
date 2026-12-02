@@ -12,7 +12,7 @@ export default function ExperienceOverview({
     <section className="py-16 sm:py-24">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-accent-foreground">
             About this experience
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">

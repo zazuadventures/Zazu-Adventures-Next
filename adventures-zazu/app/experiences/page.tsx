@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import ExperienceCategoryNav from "@/components/experiences/ExperienceCategoryNav";
 import PaginatedExperienceGrid from "@/components/experiences/PaginatedExperienceGrid";
 import { getExperiencesByCategory } from "@/lib/experiences";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Experiences",
   description:
     "Browse Victoria Falls activities, day trips and multi-day Southern Africa journeys.",
-  alternates: { canonical: "/experiences" },
-};
+  canonical: "/experiences",
+  image: "/images/experiences/experience-hero.webp",
+});
 
 type ExperiencesPageProps = {
   searchParams: Promise<{ page?: string }>;

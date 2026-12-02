@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -7,12 +6,14 @@ import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import { getAllDestinations } from "@/lib/destinations";
 import { getExperienceBySlug, getExperienceCategoryPath } from "@/lib/experiences";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Destinations",
   description: "Explore Southern African destinations and journeys with Zazu Adventures.",
-  alternates: { canonical: "/destinations" },
-};
+  canonical: "/destinations",
+  image: "/images/destinations/destinations-hero.webp",
+});
 
 const destinationsPerPage = 6;
 
@@ -48,7 +49,7 @@ export default async function DestinationsPage({
       <section className="py-16 sm:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="text-md font-semibold text-accent">
+            <p className="text-md font-semibold text-accent-foreground">
               Where to go
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-3xl">
@@ -79,7 +80,7 @@ export default async function DestinationsPage({
                   </div>
 
                   <div className="p-6">
-                    <p className="text-sm font-semibold text-accent">
+                    <p className="text-sm font-semibold text-accent-foreground">
                       {destination.country}
                     </p>
 

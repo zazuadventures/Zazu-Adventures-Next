@@ -13,7 +13,7 @@ export default function BlogPreview() {
       <Container>
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div className="max-w-2xl">
-            <p className="text-md font-semibold  text-accent">
+            <p className="text-md font-semibold  text-accent-foreground">
               Travel Journal
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-3xl">

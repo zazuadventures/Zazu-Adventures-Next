@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import ServiceCard from "@/components/services/ServiceCard";
 import { getAllServices } from "@/lib/services";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Travel Services",
   description:
     "Explore travel planning and support services from Zazu Adventures.",
-  alternates: { canonical: "/travel-services" },
-};
+  canonical: "/travel-services",
+  image: "/images/travel-services/travel-services-transfers.webp",
+});
 
 export default function TravelServicesPage() {
   const services = getAllServices();

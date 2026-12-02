@@ -9,7 +9,6 @@ import { getAllServices } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const staticPages = [
     "",
     "/about",
@@ -36,7 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...staticPages, ...experiencePages, ...servicePages, ...blogPages].map(
     (path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: now,
       changeFrequency: path === "/blog" ? "weekly" : "monthly",
       priority: path === "" ? 1 : path === "/contact" ? 0.9 : 0.7,
     }),

@@ -47,7 +47,7 @@ export default function BlogCard({ post }: BlogCardProps) {
 
         <div className="p-6 sm:p-8">
           <time dateTime={post.publishedAt}>
-            <span className="text-sm text-accent font-semibold">
+            <span className="text-sm text-accent-foreground font-semibold">
               {formatPublishedDate(post.publishedAt)}
             </span>
           </time>
