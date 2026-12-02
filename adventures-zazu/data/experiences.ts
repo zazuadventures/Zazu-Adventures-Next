@@ -3208,7 +3208,7 @@ export const experiences: Experience[] = [
     destinationSlug: "victoria-falls",
     duration: "16 Days / 15 Nights",
     price: {
-      from: 4820,
+      from: 6550,
       currency: "USD",
       per: "person",
       note: "Price calculated based on confirmed accommodation, activities and group size",
@@ -4019,7 +4019,7 @@ export const experiences: Experience[] = [
     destinationSlug: "victoria-falls",
     duration: "11 Days / 10 Nights",
     price: {
-      from: 4366,
+      from: 5550,
       currency: "USD",
       per: "person",
       note: "Price based on accommodation category, safari activities and group size",
@@ -4455,7 +4455,7 @@ export const experiences: Experience[] = [
     destinationSlug: "cape-town",
     duration: "11 Days / 10 Nights",
     price: {
-      from: 4800,
+      from: 4900,
       currency: "USD",
       per: "person",
       note: "Final price depends on accommodation, flights, travel dates and group size",
@@ -4879,7 +4879,7 @@ export const experiences: Experience[] = [
     destinationSlug: "namibia",
     duration: "10 Days / 9 Nights",
     price: {
-      from: 4000,
+      from: 4300,
       currency: "USD",
       per: "person",
       note: "Final price depends on accommodation, group size and travel dates",
@@ -5244,7 +5244,7 @@ export const experiences: Experience[] = [
     destinationSlug: "zimbabwe-botswana",
     duration: "7 Days / 6 Nights",
     price: {
-      from: 2413,
+      from: 3400,
       currency: "USD",
       per: "person",
       note: "Based on 2 people sharing",
@@ -5546,7 +5546,7 @@ export const experiences: Experience[] = [
     destinationSlug: "zimbabwe-botswana",
     duration: "8 Days / 7 Nights",
     price: {
-      from: 3450,
+      from: 4700,
       currency: "USD",
       per: "person",
       note: "From price per person",
